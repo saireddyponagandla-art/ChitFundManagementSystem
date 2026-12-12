@@ -1,0 +1,88 @@
+﻿
+@model ChitFundManagementSystem.Models.RegisterViewModel
+
+@{
+    ViewBag.Title = "Customer Registration";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Schitpay</h3>
+                    <h5>Customer Registration</h5>
+                </div>
+
+                <div class="card-body">
+
+                    @using (Html.BeginForm("Register", "Account",
+                        FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.ValidationSummary(
+                                 false, "", new { @class = "text-danger" })
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.FullName)
+                            @Html.TextBoxFor(m => m.FullName,
+                                     new { @class = "form-control", placeholder = "Enter full name" })
+                            @Html.ValidationMessageFor(m => m.FullName,
+                                     "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.Email)
+                            @Html.TextBoxFor(m => m.Email,
+                                     new { @class = "form-control", placeholder = "Enter email address" })
+                            @Html.ValidationMessageFor(m => m.Email,
+                                     "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.PhoneNumber)
+                            @Html.TextBoxFor(m => m.PhoneNumber,
+                                     new { @class = "form-control", placeholder = "Enter phone number" })
+                            @Html.ValidationMessageFor(m => m.PhoneNumber,
+                                     "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.Password)
+                            @Html.PasswordFor(m => m.Password,
+                                     new { @class = "form-control", placeholder = "Create password" })
+                            @Html.ValidationMessageFor(m => m.Password,
+                                     "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            @Html.LabelFor(m => m.ConfirmPassword)
+                            @Html.PasswordFor(m => m.ConfirmPassword,
+                                     new { @class = "form-control", placeholder = "Confirm password" })
+                            @Html.ValidationMessageFor(m => m.ConfirmPassword,
+                                     "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Register
+                        </button>
+                    }
+
+                    <hr />
+
+                    <p class="text-center">
+                        Already have an account?
+                        @Html.ActionLink("Login Here", "Login", "Account")
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

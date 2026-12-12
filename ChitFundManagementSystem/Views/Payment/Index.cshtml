@@ -1,0 +1,93 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.Payment>
+
+@{
+    ViewBag.Title = "Payments";
+}
+
+<h2>Payments</h2>
+
+<p>
+    @Html.ActionLink(
+            "Record New Payment",
+            "Create",
+            null,
+            new { @class = "btn btn-primary" }
+        )
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Payment ID</th>
+            <th>Member Name</th>
+            <th>Chit Group</th>
+            <th>Installment Number</th>
+            <th>Amount Paid</th>
+            <th>Payment Date</th>
+            <th>Payment Mode</th>
+            <th>Transaction Reference</th>
+            <th>Payment Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PaymentId</td>
+
+                <td>
+                    @(item.GroupMember != null &&
+                      item.GroupMember.Member != null
+                        ? item.GroupMember.Member.FullName
+                        : "N/A")
+                </td>
+
+                <td>
+                    @(item.GroupMember != null &&
+                      item.GroupMember.ChitGroup != null
+                        ? item.GroupMember.ChitGroup.GroupName
+                        : "N/A")
+                </td>
+
+                <td>
+                    @(item.Installment != null
+                        ? item.Installment.InstallmentNumber.ToString()
+                        : "N/A")
+                </td>
+
+                <td>@item.AmountPaid.ToString("N2")</td>
+
+                <td>@item.PaymentDate.ToString("dd-MM-yyyy")</td>
+
+                <td>@item.PaymentMode</td>
+
+                <td>@item.TransactionReference</td>
+
+                <td>@item.PaymentStatus</td>
+
+                <td>
+                    @Html.ActionLink(
+                             "Details",
+                             "Details",
+                             new { id = item.PaymentId }
+                         )
+                    |
+                    @Html.ActionLink(
+                             "Edit",
+                             "Edit",
+                             new { id = item.PaymentId }
+                         )
+                    |
+                    @Html.ActionLink(
+                             "Delete",
+                             "Delete",
+                             new { id = item.PaymentId }
+                         )
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

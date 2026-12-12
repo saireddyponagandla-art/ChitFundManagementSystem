@@ -1,0 +1,74 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.Installment>
+
+@{
+    ViewBag.Title = "Installments";
+}
+
+<h2>Installments</h2>
+
+<p>
+    @Html.ActionLink(
+            "Create New Installment",
+            "Create",
+            null,
+            new { @class = "btn btn-primary" }
+        )
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Installment ID</th>
+            <th>Chit Group</th>
+            <th>Installment Number</th>
+            <th>Due Date</th>
+            <th>Installment Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.InstallmentId</td>
+
+                <td>
+                    @(item.ChitGroup != null
+                        ? item.ChitGroup.GroupName
+                        : "N/A")
+                </td>
+
+                <td>@item.InstallmentNumber</td>
+
+                <td>@item.DueDate.ToString("dd-MM-yyyy")</td>
+
+                <td>@item.InstallmentAmount.ToString("N2")</td>
+
+                <td>@item.Status</td>
+
+                <td>
+                    @Html.ActionLink(
+                             "Details",
+                             "Details",
+                             new { id = item.InstallmentId }
+                         )
+                    |
+                    @Html.ActionLink(
+                             "Edit",
+                             "Edit",
+                             new { id = item.InstallmentId }
+                         )
+                    |
+                    @Html.ActionLink(
+                             "Delete",
+                             "Delete",
+                             new { id = item.InstallmentId }
+                         )
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,114 @@
+﻿
+@model ChitFundManagementSystem.Models.Receipt
+
+@{
+    ViewBag.Title = "Edit Receipt";
+}
+
+<h2>Edit Receipt</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <hr />
+
+        @Html.ValidationSummary(true, "",
+                 new { @class = "text-danger" })
+
+        @Html.HiddenFor(model => model.ReceiptId)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentId,
+                     "Payment",
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.DropDownList(
+                         "PaymentId",
+                         null,
+                         "-- Select Payment --",
+                         new { @class = "form-control" })
+
+                @Html.ValidationMessageFor(
+                         model => model.PaymentId,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ReceiptNumber,
+                     "Receipt Number",
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ReceiptNumber,
+                         new { htmlAttributes = new { @class = "form-control" } })
+
+                @Html.ValidationMessageFor(
+                         model => model.ReceiptNumber,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.GeneratedDate,
+                     "Generated Date",
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.GeneratedDate,
+                         "{0:yyyy-MM-dd}",
+                         new { @class = "form-control", type = "date" })
+
+                @Html.ValidationMessageFor(
+                         model => model.GeneratedDate,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status,
+                     "Receipt Status",
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.Status,
+                         new SelectList(new[]
+                         {
+                        "Generated",
+                        "Issued",
+                        "Cancelled"
+                         }, Model.Status),
+                         "-- Select Status --",
+                         new { @class = "form-control" })
+
+                @Html.ValidationMessageFor(
+                         model => model.Status,
+                         "",
+                         new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit"
+                       value="Save Changes"
+                       class="btn btn-primary" />
+
+                @Html.ActionLink("Back to Receipts", "Index",
+                         null, new { @class = "btn btn-default" })
+            </div>
+        </div>
+
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

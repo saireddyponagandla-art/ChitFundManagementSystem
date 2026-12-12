@@ -1,0 +1,63 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.GroupMember>
+
+@{
+    ViewBag.Title = "Group Members";
+}
+
+<h2>Group Members</h2>
+
+<p>
+    @Html.ActionLink(
+            "Add New Group Member",
+            "Create",
+            null,
+            new { @class = "btn btn-primary" }
+        )
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Membership ID</th>
+            <th>Member Name</th>
+            <th>Group Name</th>
+            <th>Joined Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.GroupMemberId</td>
+                <td>@(item.Member != null ? item.Member.FullName : "N/A")</td>
+                <td>@(item.ChitGroup != null ? item.ChitGroup.GroupName : "N/A")</td>
+                <td>@item.JoinedDate.ToString("dd-MM-yyyy")</td>
+                <td>@item.Status</td>
+
+                <td>
+                    @Html.ActionLink(
+                             "Details",
+                             "Details",
+                             new { id = item.GroupMemberId }
+                         )
+                    |
+                    @Html.ActionLink(
+                             "Edit",
+                             "Edit",
+                             new { id = item.GroupMemberId }
+                         )
+                    |
+                    @Html.ActionLink(
+                             "Delete",
+                             "Delete",
+                             new { id = item.GroupMemberId }
+                         )
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

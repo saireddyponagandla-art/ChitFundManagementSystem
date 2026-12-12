@@ -1,0 +1,93 @@
+﻿
+@{
+    ViewBag.Title = "Customer Dashboard";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>Welcome to Schitpay</h2>
+
+        <h4>
+            Hello, @ViewBag.FullName!
+        </h4>
+
+        <p class="text-muted">
+            Customer Dashboard
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>My Profile</h5>
+                    <p>View your personal details.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Join Chit Group</h5>
+                    <p>Join a group using your joining key.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>My Installments</h5>
+                    <p>View monthly installment details.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Payment History</h5>
+                    <p>View your payment transactions.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>My Receipts</h5>
+                    <p>View and download payment receipts.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Logout",
+                 "Logout",
+                 "Account",
+                 null,
+                 new { @class = "btn btn-danger" })
+    </div>
+
+</div>

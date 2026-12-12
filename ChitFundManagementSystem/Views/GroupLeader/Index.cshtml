@@ -1,0 +1,91 @@
+﻿
+@{
+    ViewBag.Title = "Group Leader Dashboard";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>Schitpay</h2>
+
+        <h4>Welcome, @ViewBag.FullName!</h4>
+
+        <p class="text-muted">
+            Group Leader Dashboard
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>My Group</h5>
+                    <p>View your assigned chit group.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Group Members</h5>
+                    <p>View customers in your group.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Monthly Collections</h5>
+                    <p>Track monthly installment collections.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Payment Recording</h5>
+                    <p>Record customer installment payments.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h5>Collection Reports</h5>
+                    <p>View group collection reports.</p>
+                    <button class="btn btn-primary" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Logout",
+                 "Logout",
+                 "Account",
+                 null,
+                 new { @class = "btn btn-danger" })
+    </div>
+
+</div>

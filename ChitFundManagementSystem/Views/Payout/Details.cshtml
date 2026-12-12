@@ -1,0 +1,59 @@
+﻿
+@model ChitFundManagementSystem.Models.Payout
+
+@{
+    ViewBag.Title = "Payout Details";
+}
+
+<h2>Payout Details</h2>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+
+        <dt>Payout ID</dt>
+        <dd>@Model.PayoutId</dd>
+
+        <dt>Auction ID</dt>
+        <dd>@Model.AuctionId</dd>
+
+        <dt>Chit Group</dt>
+        <dd>
+            @(Model.Auction?.ChitGroup?.GroupName ?? "N/A")
+        </dd>
+
+        <dt>Installment Number</dt>
+        <dd>
+            @(Model.Auction?.InstallmentNumber.ToString() ?? "N/A")
+        </dd>
+
+        <dt>Auction Winner</dt>
+        <dd>
+            @(Model.Auction?.Winner?.Member?.FullName ?? "Not Selected")
+        </dd>
+
+        <dt>Payout Amount</dt>
+        <dd>@Model.PayoutAmount</dd>
+
+        <dt>Payout Date</dt>
+        <dd>@Model.PayoutDate.ToString("dd-MM-yyyy")</dd>
+
+        <dt>Payment Mode</dt>
+        <dd>@(Model.PaymentMode ?? "N/A")</dd>
+
+        <dt>Transaction Reference</dt>
+        <dd>@(Model.TransactionReference ?? "N/A")</dd>
+
+        <dt>Status</dt>
+        <dd>@Model.Status</dd>
+
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit",
+            new { id = Model.PayoutId })
+    |
+    @Html.ActionLink("Back to Payouts", "Index")
+</p>

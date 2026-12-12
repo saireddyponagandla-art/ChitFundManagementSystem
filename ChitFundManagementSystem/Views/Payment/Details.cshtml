@@ -1,0 +1,65 @@
+﻿
+@model ChitFundManagementSystem.Models.Payment
+
+@{
+    ViewBag.Title = "Payment Details";
+}
+
+<h2>Payment Details</h2>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+
+        <dt>Payment ID</dt>
+        <dd>@Model.PaymentId</dd>
+
+        <dt>Member Name</dt>
+        <dd>
+            @(Model.GroupMember?.Member?.FullName ?? "N/A")
+        </dd>
+
+        <dt>Member Code</dt>
+        <dd>
+            @(Model.GroupMember?.Member?.MemberCode ?? "N/A")
+        </dd>
+
+        <dt>Chit Group</dt>
+        <dd>
+            @(Model.GroupMember?.ChitGroup?.GroupName ?? "N/A")
+        </dd>
+
+        <dt>Group Code</dt>
+        <dd>
+            @(Model.GroupMember?.ChitGroup?.GroupCode ?? "N/A")
+        </dd>
+
+        <dt>Installment Number</dt>
+        <dd>
+            @(Model.Installment?.InstallmentNumber.ToString() ?? "N/A")
+        </dd>
+
+        <dt>Amount Paid</dt>
+        <dd>@Model.AmountPaid</dd>
+
+        <dt>Payment Date</dt>
+        <dd>@Model.PaymentDate.ToString("dd-MM-yyyy")</dd>
+
+        <dt>Payment Mode</dt>
+        <dd>@Model.PaymentMode</dd>
+
+        <dt>Transaction Reference</dt>
+        <dd>@(Model.TransactionReference ?? "N/A")</dd>
+
+        <dt>Payment Status</dt>
+        <dd>@Model.PaymentStatus</dd>
+
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.PaymentId })
+    |
+    @Html.ActionLink("Back to Payments", "Index")
+</p>

@@ -1,0 +1,64 @@
+﻿
+@model ChitFundManagementSystem.Models.Auction
+
+@{
+    ViewBag.Title = "Auction Details";
+}
+
+<h2>Auction Details</h2>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+
+        <dt>Auction ID</dt>
+        <dd>@Model.AuctionId</dd>
+
+        <dt>Chit Group</dt>
+        <dd>
+            @(Model.ChitGroup?.GroupName ?? "N/A")
+        </dd>
+
+        <dt>Group Code</dt>
+        <dd>
+            @(Model.ChitGroup?.GroupCode ?? "N/A")
+        </dd>
+
+        <dt>Installment Number</dt>
+        <dd>@Model.InstallmentNumber</dd>
+
+        <dt>Auction Date</dt>
+        <dd>@Model.AuctionDate.ToString("dd-MM-yyyy")</dd>
+
+        <dt>Winner</dt>
+        <dd>
+            @(Model.Winner?.Member?.FullName ?? "Not Selected")
+        </dd>
+
+        <dt>Winner Member Code</dt>
+        <dd>
+            @(Model.Winner?.Member?.MemberCode ?? "N/A")
+        </dd>
+
+        <dt>Total Collection</dt>
+        <dd>@Model.TotalCollection</dd>
+
+        <dt>Bid Amount</dt>
+        <dd>@Model.BidAmount</dd>
+
+        <dt>Dividend Amount</dt>
+        <dd>@Model.DividendAmount</dd>
+
+        <dt>Status</dt>
+        <dd>@Model.Status</dd>
+
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit",
+            new { id = Model.AuctionId })
+    |
+    @Html.ActionLink("Back to Auctions", "Index")
+</p>

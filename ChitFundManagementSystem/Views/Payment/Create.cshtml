@@ -1,0 +1,202 @@
+﻿
+@model ChitFundManagementSystem.Models.Payment
+
+@{
+    ViewBag.Title = "Record Payment";
+}
+
+<h2>Record Payment</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <h4>Payment Details</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.GroupMemberId, "Group Member",
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.DropDownList(
+                         "GroupMemberId",
+                         null,
+                         "-- Select Group Member --",
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.GroupMemberId,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.InstallmentId, "Installment",
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.DropDownList(
+                         "InstallmentId",
+                         null,
+                         "-- Select Installment --",
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.InstallmentId,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.AmountPaid,
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.TextBoxFor(
+                         model => model.AmountPaid,
+                         new
+                         {
+                             @class = "form-control",
+                             type = "number",
+                             step = "0.01",
+                             min = "0.01"
+                         }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.AmountPaid,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentDate,
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.TextBoxFor(
+                         model => model.PaymentDate,
+                         "{0:yyyy-MM-dd}",
+                         new
+                         {
+                             @class = "form-control",
+                             type = "date"
+                         }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.PaymentDate,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentMode,
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.DropDownListFor(
+                         model => model.PaymentMode,
+                         new SelectList(
+                             new[] {
+                            "Cash",
+                            "UPI",
+                            "Bank Transfer",
+                            "Cheque",
+                            "Card"
+                             }
+                         ),
+                         "-- Select Payment Mode --",
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.PaymentMode,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TransactionReference,
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.TextBoxFor(
+                         model => model.TransactionReference,
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.TransactionReference,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.PaymentStatus,
+                     new { @class = "control-label col-md-2" })
+
+            <div class="col-md-10">
+                @Html.DropDownListFor(
+                         model => model.PaymentStatus,
+                         new SelectList(
+                             new[] {
+                            "Pending",
+                            "Completed",
+                            "Failed"
+                             }
+                         ),
+                         "-- Select Payment Status --",
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         model => model.PaymentStatus,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+
+                <input type="submit"
+                       value="Save Payment"
+                       class="btn btn-success" />
+
+                @Html.ActionLink(
+                         "Back to Payments",
+                         "Index",
+                         null,
+                         new { @class = "btn btn-default" }
+                     )
+
+            </div>
+        </div>
+
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

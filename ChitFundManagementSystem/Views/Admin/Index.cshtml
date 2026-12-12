@@ -1,0 +1,148 @@
+﻿
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>Schitpay Administration</h2>
+        <p class="text-muted">
+            Welcome to the Administration Dashboard
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Members</h5>
+                    <p>Manage registered members</p>
+                    @Html.ActionLink(
+                             "Manage Members",
+                             "Index",
+                             "Member",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Chit Groups</h5>
+                    <p>Create and manage chit groups</p>
+                    @Html.ActionLink(
+                             "Manage Groups",
+                             "Index",
+                             "ChitGroup",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Group Members</h5>
+                    <p>Manage group membership</p>
+                    @Html.ActionLink(
+                             "Manage Group Members",
+                             "Index",
+                             "GroupMember",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Installments</h5>
+                    <p>Manage monthly installments</p>
+                    @Html.ActionLink(
+                             "Manage Installments",
+                             "Index",
+                             "Installment",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Payments</h5>
+                    <p>Manage customer payments</p>
+                    @Html.ActionLink(
+                             "Manage Payments",
+                             "Index",
+                             "Payment",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Auctions</h5>
+                    <p>Manage group auctions</p>
+                    @Html.ActionLink(
+                             "Manage Auctions",
+                             "Index",
+                             "Auction",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Payouts</h5>
+                    <p>Manage auction payouts</p>
+                    @Html.ActionLink(
+                             "Manage Payouts",
+                             "Index",
+                             "Payout",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Receipts</h5>
+                    <p>Manage payment receipts</p>
+                    @Html.ActionLink(
+                             "Manage Receipts",
+                             "Index",
+                             "Receipt",
+                             null,
+                             new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Logout",
+                 "Logout",
+                 "Account",
+                 null,
+                 new { @class = "btn btn-danger" })
+    </div>
+
+</div>

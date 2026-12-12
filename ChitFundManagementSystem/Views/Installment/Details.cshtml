@@ -1,0 +1,66 @@
+﻿
+@model ChitFundManagementSystem.Models.Installment
+
+@{
+    ViewBag.Title = "Installment Details";
+}
+
+<h2>Installment Details</h2>
+
+<div class="card">
+    <div class="card-body">
+
+        <dl class="dl-horizontal">
+
+            <dt>Installment ID</dt>
+            <dd>@Model.InstallmentId</dd>
+
+            <dt>Chit Group ID</dt>
+            <dd>@Model.ChitGroupId</dd>
+
+            <dt>Chit Group Name</dt>
+            <dd>
+                @(Model.ChitGroup != null
+                    ? Model.ChitGroup.GroupName
+                    : "N/A")
+            </dd>
+
+            <dt>Group Code</dt>
+            <dd>
+                @(Model.ChitGroup != null
+                    ? Model.ChitGroup.GroupCode
+                    : "N/A")
+            </dd>
+
+            <dt>Installment Number</dt>
+            <dd>@Model.InstallmentNumber</dd>
+
+            <dt>Due Date</dt>
+            <dd>@Model.DueDate.ToString("dd-MM-yyyy")</dd>
+
+            <dt>Installment Amount</dt>
+            <dd>@Model.InstallmentAmount.ToString("N2")</dd>
+
+            <dt>Status</dt>
+            <dd>@Model.Status</dd>
+
+        </dl>
+
+        <p>
+            @Html.ActionLink(
+                     "Edit",
+                     "Edit",
+                     new { id = Model.InstallmentId },
+                     new { @class = "btn btn-primary" }
+                 )
+
+            @Html.ActionLink(
+                     "Back to List",
+                     "Index",
+                     null,
+                     new { @class = "btn btn-default" }
+                 )
+        </p>
+
+    </div>
+</div>

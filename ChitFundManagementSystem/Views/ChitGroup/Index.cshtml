@@ -1,0 +1,78 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.ChitGroup>
+
+@{
+    ViewBag.Title = "Chit Groups";
+}
+
+<div class="container mt-4">
+
+    <h2>Chit Groups</h2>
+    <hr />
+
+    <p>
+        @Html.ActionLink(
+                 "Create New Group",
+                 "Create",
+                 "ChitGroup",
+                 null,
+                 new { @class = "btn btn-primary" }
+             )
+    </p>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Group ID</th>
+                <th>Group Code</th>
+                <th>Group Name</th>
+                <th>Total Chit Value</th>
+                <th>Monthly Installment</th>
+                <th>Duration (Months)</th>
+                <th>Maximum Members</th>
+                <th>Start Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ChitGroupId</td>
+                    <td>@item.GroupCode</td>
+                    <td>@item.GroupName</td>
+                    <td>@item.TotalChitValue.ToString("N2")</td>
+                    <td>@item.MonthlyInstallment.ToString("N2")</td>
+                    <td>@item.DurationMonths</td>
+                    <td>@item.MaxMembers</td>
+                    <td>@item.StartDate.ToString("dd-MM-yyyy")</td>
+                    <td>@item.Status</td>
+                    <td>
+                        @Html.ActionLink(
+                                 "Details",
+                                 "Details",
+                                 new { id = item.ChitGroupId }
+                             )
+                        |
+                        @Html.ActionLink(
+                                 "Edit",
+                                 "Edit",
+                                 new { id = item.ChitGroupId }
+                             )
+                        |
+                        @Html.ActionLink(
+                                 "Delete",
+                                 "Delete",
+                                 new { id = item.ChitGroupId }
+                             )
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

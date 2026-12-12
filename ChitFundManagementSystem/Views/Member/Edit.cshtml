@@ -1,0 +1,148 @@
+﻿
+@model ChitFundManagementSystem.Models.Member
+
+@{
+    ViewBag.Title = "Edit Member";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+            <h3>Edit Member Details</h3>
+            <p class="mb-0">Update registered member information.</p>
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm("Edit", "Member", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.HiddenFor(m => m.MemberId)
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <h4 class="mb-3">Personal Information</h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.MemberCode)
+                        @Html.TextBoxFor(m => m.MemberCode,
+                                 new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.MemberCode,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.FullName)
+                        @Html.TextBoxFor(m => m.FullName,
+                                 new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.FullName,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.PhoneNumber)
+                        @Html.TextBoxFor(m => m.PhoneNumber,
+                                 new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Email)
+                        @Html.TextBoxFor(m => m.Email,
+                                 new { @class = "form-control", type = "email" })
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">Address Information</h4>
+
+                <div class="row">
+
+                    <div class="col-md-12 mb-3">
+                        @Html.LabelFor(m => m.Address)
+                        @Html.TextAreaFor(m => m.Address,
+                                 new { @class = "form-control", rows = "3" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Village)
+                        @Html.TextBoxFor(m => m.Village,
+                                 new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.District)
+                        @Html.TextBoxFor(m => m.District,
+                                 new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.State)
+                        @Html.TextBoxFor(m => m.State,
+                                 new { @class = "form-control" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Pincode)
+                        @Html.TextBoxFor(m => m.Pincode,
+                                 new { @class = "form-control" })
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">Membership Information</h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.DateJoined)
+
+                        @Html.TextBoxFor(m => m.DateJoined,
+                                 "{0:yyyy-MM-dd}",
+                                 new { @class = "form-control", type = "date" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="mt-4">
+                            @Html.CheckBoxFor(m => m.IsActive)
+                            @Html.LabelFor(m => m.IsActive)
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between">
+
+                    <button type="submit" class="btn btn-success">
+                        Update Member
+                    </button>
+
+                    @Html.ActionLink(
+                             "Cancel",
+                             "Index",
+                             "Member",
+                             null,
+                             new { @class = "btn btn-secondary" }
+                         )
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

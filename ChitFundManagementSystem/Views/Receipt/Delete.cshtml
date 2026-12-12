@@ -1,0 +1,61 @@
+﻿
+@model ChitFundManagementSystem.Models.Receipt
+
+@{
+    ViewBag.Title = "Delete Receipt";
+}
+
+<h2>Delete Receipt</h2>
+
+<h3>Are you sure you want to delete this receipt?</h3>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+
+        <dt>Receipt ID</dt>
+        <dd>@Model.ReceiptId</dd>
+
+        <dt>Receipt Number</dt>
+        <dd>@Model.ReceiptNumber</dd>
+
+        <dt>Payment ID</dt>
+        <dd>@Model.PaymentId</dd>
+
+        <dt>Member Name</dt>
+        <dd>
+            @(Model.Payment?.GroupMember?.Member?.FullName ?? "N/A")
+        </dd>
+
+        <dt>Chit Group</dt>
+        <dd>
+            @(Model.Payment?.GroupMember?.ChitGroup?.GroupName ?? "N/A")
+        </dd>
+
+        <dt>Installment Number</dt>
+        <dd>
+            @(Model.Payment?.Installment?.InstallmentNumber.ToString() ?? "N/A")
+        </dd>
+
+        <dt>Amount Paid</dt>
+        <dd>
+            @(Model.Payment == null ? "N/A" : Model.Payment.AmountPaid.ToString("N2"))
+        </dd>
+
+        <dt>Generated Date</dt>
+        <dd>@Model.GeneratedDate.ToString("dd-MM-yyyy")</dd>
+
+        <dt>Status</dt>
+        <dd>@Model.Status</dd>
+
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Receipt", new { id = Model.ReceiptId }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        @Html.ActionLink("Back to Receipts", "Index", null, new { @class = "btn btn-default" })
+    }
+</div>

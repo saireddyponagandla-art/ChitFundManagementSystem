@@ -1,0 +1,75 @@
+﻿
+@model ChitFundManagementSystem.Models.GroupMember
+
+@{
+    ViewBag.Title = "Delete Group Member";
+}
+
+<h2>Delete Group Member</h2>
+
+<h3>Are you sure you want to delete this membership?</h3>
+
+<div class="card">
+    <div class="card-body">
+
+        <dl class="dl-horizontal">
+
+            <dt>Membership ID</dt>
+            <dd>@Model.GroupMemberId</dd>
+
+            <dt>Member Name</dt>
+            <dd>
+                @(Model.Member != null
+                    ? Model.Member.FullName
+                    : "N/A")
+            </dd>
+
+            <dt>Member Code</dt>
+            <dd>
+                @(Model.Member != null
+                    ? Model.Member.MemberCode
+                    : "N/A")
+            </dd>
+
+            <dt>Chit Group</dt>
+            <dd>
+                @(Model.ChitGroup != null
+                    ? Model.ChitGroup.GroupName
+                    : "N/A")
+            </dd>
+
+            <dt>Group Code</dt>
+            <dd>
+                @(Model.ChitGroup != null
+                    ? Model.ChitGroup.GroupCode
+                    : "N/A")
+            </dd>
+
+            <dt>Joined Date</dt>
+            <dd>@Model.JoinedDate.ToString("dd-MM-yyyy")</dd>
+
+            <dt>Status</dt>
+            <dd>@Model.Status</dd>
+
+        </dl>
+
+        @using (Html.BeginForm("Delete", "GroupMember", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(model => model.GroupMemberId)
+
+            <button type="submit" class="btn btn-danger">
+                Delete Membership
+            </button>
+
+            @Html.ActionLink(
+                     "Back to List",
+                     "Index",
+                     null,
+                     new { @class = "btn btn-default" }
+                 )
+        }
+
+    </div>
+</div>

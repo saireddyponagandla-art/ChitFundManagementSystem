@@ -1,0 +1,67 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.Auction>
+
+@{
+    ViewBag.Title = "Auctions";
+}
+
+<h2>Auction Management</h2>
+
+<p>
+    @Html.ActionLink("Create New Auction", "Create",
+            null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Auction ID</th>
+        <th>Chit Group</th>
+        <th>Installment Number</th>
+        <th>Auction Date</th>
+        <th>Winner</th>
+        <th>Total Collection</th>
+        <th>Bid Amount</th>
+        <th>Dividend Amount</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.AuctionId</td>
+
+            <td>
+                @(item.ChitGroup?.GroupName ?? "N/A")
+            </td>
+
+            <td>@item.InstallmentNumber</td>
+
+            <td>@item.AuctionDate.ToString("dd-MM-yyyy")</td>
+
+            <td>
+                @(item.Winner?.Member?.FullName ?? "Not Selected")
+            </td>
+
+            <td>@item.TotalCollection</td>
+
+            <td>@item.BidAmount</td>
+
+            <td>@item.DividendAmount</td>
+
+            <td>@item.Status</td>
+
+            <td>
+                @Html.ActionLink("Details", "Details",
+                         new { id = item.AuctionId })
+                |
+                @Html.ActionLink("Edit", "Edit",
+                         new { id = item.AuctionId })
+                |
+                @Html.ActionLink("Delete", "Delete",
+                         new { id = item.AuctionId })
+            </td>
+        </tr>
+    }
+</table>
+

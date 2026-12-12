@@ -1,0 +1,89 @@
+﻿
+@model ChitFundManagementSystem.Models.ChitGroup
+
+@{
+    ViewBag.Title = "Create Chit Group";
+}
+
+<div class="container mt-4">
+
+    <h2>Create Chit Group</h2>
+    <hr />
+
+    @using (Html.BeginForm("Create", "ChitGroup", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.GroupCode)
+            @Html.TextBoxFor(m => m.GroupCode,
+                     new { @class = "form-control", placeholder = "Enter Group Code" })
+            @Html.ValidationMessageFor(m => m.GroupCode, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.GroupName)
+            @Html.TextBoxFor(m => m.GroupName,
+                     new { @class = "form-control", placeholder = "Enter Group Name" })
+            @Html.ValidationMessageFor(m => m.GroupName, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.TotalChitValue)
+            @Html.TextBoxFor(m => m.TotalChitValue,
+                     new { @class = "form-control", type = "number", step = "0.01" })
+            @Html.ValidationMessageFor(m => m.TotalChitValue, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.MonthlyInstallment)
+            @Html.TextBoxFor(m => m.MonthlyInstallment,
+                     new { @class = "form-control", type = "number", step = "0.01" })
+            @Html.ValidationMessageFor(m => m.MonthlyInstallment, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.DurationMonths)
+            @Html.TextBoxFor(m => m.DurationMonths,
+                     new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.DurationMonths, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.MaxMembers)
+            @Html.TextBoxFor(m => m.MaxMembers,
+                     new { @class = "form-control", type = "number" })
+            @Html.ValidationMessageFor(m => m.MaxMembers, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.StartDate)
+            @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}",
+                     new { @class = "form-control", type = "date" })
+            @Html.ValidationMessageFor(m => m.StartDate, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.Status)
+            @Html.DropDownListFor(m => m.Status,
+                     new SelectList(new[] { "Active", "Inactive", "Completed" }),
+                     "-- Select Status --",
+                     new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Group
+        </button>
+
+        @Html.ActionLink("Back to Groups", "Index", null,
+                 new { @class = "btn btn-secondary" })
+    }
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

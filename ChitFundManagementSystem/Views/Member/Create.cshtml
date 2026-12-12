@@ -1,0 +1,153 @@
+﻿
+@model ChitFundManagementSystem.Models.Member
+
+@{
+    ViewBag.Title = "Register Member";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>Register New Member</h3>
+            <p class="mb-0">Enter member details below.</p>
+        </div>
+
+        <div class="card-body">
+
+            @using (Html.BeginForm("Create", "Member", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <h4 class="mb-3">Personal Information</h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.MemberCode)
+                        @Html.TextBoxFor(m => m.MemberCode,
+                                 new { @class = "form-control", placeholder = "Enter Member Code" })
+                        @Html.ValidationMessageFor(m => m.MemberCode,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.FullName)
+                        @Html.TextBoxFor(m => m.FullName,
+                                 new { @class = "form-control", placeholder = "Enter Full Name" })
+                        @Html.ValidationMessageFor(m => m.FullName,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.PhoneNumber)
+                        @Html.TextBoxFor(m => m.PhoneNumber,
+                                 new { @class = "form-control", placeholder = "Enter Phone Number" })
+                        @Html.ValidationMessageFor(m => m.PhoneNumber,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Email)
+                        @Html.TextBoxFor(m => m.Email,
+                                 new { @class = "form-control", placeholder = "Enter Email", type = "email" })
+                        @Html.ValidationMessageFor(m => m.Email,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">Address Information</h4>
+
+                <div class="row">
+
+                    <div class="col-md-12 mb-3">
+                        @Html.LabelFor(m => m.Address)
+                        @Html.TextAreaFor(m => m.Address,
+                                 new { @class = "form-control", rows = "3", placeholder = "Enter Address" })
+                        @Html.ValidationMessageFor(m => m.Address,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Village)
+                        @Html.TextBoxFor(m => m.Village,
+                                 new { @class = "form-control", placeholder = "Enter Village" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.District)
+                        @Html.TextBoxFor(m => m.District,
+                                 new { @class = "form-control", placeholder = "Enter District" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.State)
+                        @Html.TextBoxFor(m => m.State,
+                                 new { @class = "form-control", placeholder = "Enter State" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.Pincode)
+                        @Html.TextBoxFor(m => m.Pincode,
+                                 new { @class = "form-control", placeholder = "Enter Pincode" })
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">Membership Information</h4>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(m => m.DateJoined)
+                        @Html.TextBoxFor(m => m.DateJoined,
+                                 "{0:yyyy-MM-dd}",
+                                 new { @class = "form-control", type = "date" })
+                        @Html.ValidationMessageFor(m => m.DateJoined,
+                                 "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="mt-4">
+                            @Html.CheckBoxFor(m => m.IsActive)
+                            @Html.LabelFor(m => m.IsActive)
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between">
+
+                    <button type="submit" class="btn btn-success">
+                        Register Member
+                    </button>
+
+                    @Html.ActionLink(
+                             "Back to Members",
+                             "Index",
+                             "Member",
+                             null,
+                             new { @class = "btn btn-secondary" }
+                         )
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

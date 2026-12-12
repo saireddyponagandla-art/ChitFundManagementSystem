@@ -1,0 +1,75 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.Receipt>
+
+@{
+    ViewBag.Title = "Receipt Management";
+}
+
+<h2>Receipt Management</h2>
+
+<p>
+    @Html.ActionLink("Generate New Receipt", "Create",
+            null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Receipt ID</th>
+        <th>Receipt Number</th>
+        <th>Payment ID</th>
+        <th>Member Name</th>
+        <th>Chit Group</th>
+        <th>Installment Number</th>
+        <th>Amount Paid</th>
+        <th>Payment Date</th>
+        <th>Generated Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ReceiptId</td>
+
+            <td>@item.ReceiptNumber</td>
+
+            <td>@item.PaymentId</td>
+
+            <td>
+                @(item.Payment?.GroupMember?.Member?.FullName ?? "N/A")
+            </td>
+
+            <td>
+                @(item.Payment?.GroupMember?.ChitGroup?.GroupName ?? "N/A")
+            </td>
+
+            <td>
+                @(item.Payment?.Installment?.InstallmentNumber.ToString() ?? "N/A")
+            </td>
+
+            <td>
+                @(item.Payment?.AmountPaid.ToString("N2") ?? "N/A")
+            </td>
+
+            <td>
+                @(item.Payment?.PaymentDate.ToString("dd-MM-yyyy") ?? "N/A")
+            </td>
+
+            <td>@item.GeneratedDate.ToString("dd-MM-yyyy")</td>
+
+            <td>@item.Status</td>
+
+            <td>
+                @Html.ActionLink("Details", "Details",
+                         new { id = item.ReceiptId })
+                |
+                @Html.ActionLink("Edit", "Edit",
+                         new { id = item.ReceiptId })
+                |
+                @Html.ActionLink("Delete", "Delete",
+                         new { id = item.ReceiptId })
+            </td>
+        </tr>
+    }
+</table>

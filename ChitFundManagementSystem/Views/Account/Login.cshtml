@@ -1,0 +1,188 @@
+﻿
+@model ChitFundManagementSystem.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Login";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-page {
+        min-height: 100vh;
+        background-image: url('/Content/Images/Schitpays.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, #064b8e, #0879c9);
+        color: white;
+        text-align: center;
+        padding: 25px 15px;
+    }
+
+        .login-header h2 {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+    .login-body {
+        padding: 30px;
+    }
+
+        .login-body label {
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .login-body .form-control {
+            height: 45px;
+            border-radius: 7px;
+        }
+
+    .login-button {
+        width: 100%;
+        height: 45px;
+        background: #075ca8;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-weight: bold;
+    }
+
+        .login-button:hover {
+            background: #043f76;
+            color: white;
+        }
+
+    .register-link {
+        text-align: center;
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+
+        .register-link a {
+            color: #075ca8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+            .register-link a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <h2>Schitpay</h2>
+            <h5>Login to Your Account</h5>
+        </div>
+
+        <div class="login-body">
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(
+                         false, "",
+                         new { @class = "text-danger" })
+
+                <div class="form-group mb-3">
+
+                    @Html.LabelFor(m => m.Email)
+
+                    @Html.TextBoxFor(m => m.Email,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter email address",
+                                 autocomplete = "username"
+                             })
+
+                    @Html.ValidationMessageFor(m => m.Email,
+                             "",
+                             new { @class = "text-danger" })
+
+                </div>
+
+                <div class="form-group mb-3">
+
+                    @Html.LabelFor(m => m.Password)
+
+                    @Html.PasswordFor(m => m.Password,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter password",
+                                 autocomplete = "current-password"
+                             })
+
+                    @Html.ValidationMessageFor(m => m.Password,
+                             "",
+                             new { @class = "text-danger" })
+
+                </div>
+
+                <div class="form-check mb-3">
+
+                    @Html.CheckBoxFor(m => m.RememberMe,
+                             new { @class = "form-check-input" })
+
+                    @Html.LabelFor(m => m.RememberMe,
+                             new { @class = "form-check-label" })
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login
+                </button>
+            }
+
+            <hr />
+
+            <p class="register-link">
+                New customer?
+                @Html.ActionLink(
+                         "Create Account",
+                         "Register",
+                         "Account")
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

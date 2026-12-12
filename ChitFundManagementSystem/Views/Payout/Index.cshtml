@@ -1,0 +1,66 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.Payout>
+
+@{
+    ViewBag.Title = "Payout Management";
+}
+
+<h2>Payout Management</h2>
+
+<p>
+    @Html.ActionLink("Create New Payout", "Create",
+            null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Payout ID</th>
+        <th>Auction ID</th>
+        <th>Chit Group</th>
+        <th>Winner</th>
+        <th>Payout Amount</th>
+        <th>Payout Date</th>
+        <th>Payment Mode</th>
+        <th>Transaction Reference</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.PayoutId</td>
+
+            <td>@item.AuctionId</td>
+
+            <td>
+                @(item.Auction?.ChitGroup?.GroupName ?? "N/A")
+            </td>
+
+            <td>
+                @(item.Auction?.Winner?.Member?.FullName ?? "Not Selected")
+            </td>
+
+            <td>@item.PayoutAmount</td>
+
+            <td>@item.PayoutDate.ToString("dd-MM-yyyy")</td>
+
+            <td>@item.PaymentMode</td>
+
+            <td>@(item.TransactionReference ?? "N/A")</td>
+
+            <td>@item.Status</td>
+
+            <td>
+                @Html.ActionLink("Details", "Details",
+                         new { id = item.PayoutId })
+                |
+                @Html.ActionLink("Edit", "Edit",
+                         new { id = item.PayoutId })
+                |
+                @Html.ActionLink("Delete", "Delete",
+                         new { id = item.PayoutId })
+            </td>
+        </tr>
+    }
+</table>

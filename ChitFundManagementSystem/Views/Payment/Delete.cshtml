@@ -1,0 +1,62 @@
+﻿
+@model ChitFundManagementSystem.Models.Payment
+
+@{
+    ViewBag.Title = "Delete Payment";
+}
+
+<h2>Delete Payment</h2>
+
+<h3>Are you sure you want to delete this payment?</h3>
+
+<div>
+    <hr />
+
+    <dl class="dl-horizontal">
+
+        <dt>Payment ID</dt>
+        <dd>@Model.PaymentId</dd>
+
+        <dt>Member Name</dt>
+        <dd>
+            @(Model.GroupMember?.Member?.FullName ?? "N/A")
+        </dd>
+
+        <dt>Chit Group</dt>
+        <dd>
+            @(Model.GroupMember?.ChitGroup?.GroupName ?? "N/A")
+        </dd>
+
+        <dt>Installment Number</dt>
+        <dd>
+            @(Model.Installment?.InstallmentNumber.ToString() ?? "N/A")
+        </dd>
+
+        <dt>Amount Paid</dt>
+        <dd>@Model.AmountPaid</dd>
+
+        <dt>Payment Date</dt>
+        <dd>@Model.PaymentDate.ToString("dd-MM-yyyy")</dd>
+
+        <dt>Payment Mode</dt>
+        <dd>@Model.PaymentMode</dd>
+
+        <dt>Transaction Reference</dt>
+        <dd>@(Model.TransactionReference ?? "N/A")</dd>
+
+        <dt>Payment Status</dt>
+        <dd>@Model.PaymentStatus</dd>
+
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Payment",
+        new { id = Model.PaymentId }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <input type="submit" value="Delete"
+               class="btn btn-danger" />
+        @Html.ActionLink("Back to Payments", "Index",
+                 null, new { @class = "btn btn-default" })
+    }
+</div>
