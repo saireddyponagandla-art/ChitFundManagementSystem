@@ -31,5 +31,9 @@ namespace ChitFundManagementSystem.Models
         public bool IsActive { get; set; }
 
         public DateTime CreatedDate { get; set; }
+
+        public int? MemberId { get; set; }
+
+        public virtual Member Member { get; set; }
     }
 }

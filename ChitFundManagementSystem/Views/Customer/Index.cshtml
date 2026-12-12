@@ -19,35 +19,49 @@
 
     <div class="row">
 
+        <!-- My Profile -->
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center">
                 <div class="card-body">
                     <h5>My Profile</h5>
                     <p>View your personal details.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+
+                    @Html.ActionLink(
+                             "View My Profile",
+                             "MyProfile",
+                             "Customer",
+                             null,
+                             new { @class = "btn btn-primary" }
+                         )
                 </div>
             </div>
         </div>
 
+        <!-- Join Chit Group -->
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center">
                 <div class="card-body">
                     <h5>Join Chit Group</h5>
                     <p>Join a group using your joining key.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+
+                    @Html.ActionLink(
+                             "Join Now",
+                             "JoinChitGroup",
+                             "Customer",
+                             null,
+                             new { @class = "btn btn-primary" }
+                         )
                 </div>
             </div>
         </div>
 
+        <!-- My Installments -->
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center">
                 <div class="card-body">
                     <h5>My Installments</h5>
                     <p>View monthly installment details.</p>
+
                     <button class="btn btn-primary" disabled>
                         Coming Soon
                     </button>
@@ -55,11 +69,13 @@
             </div>
         </div>
 
+        <!-- Payment History -->
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center">
                 <div class="card-body">
                     <h5>Payment History</h5>
                     <p>View your payment transactions.</p>
+
                     <button class="btn btn-primary" disabled>
                         Coming Soon
                     </button>
@@ -67,11 +83,13 @@
             </div>
         </div>
 
+        <!-- My Receipts -->
         <div class="col-md-4 mb-3">
             <div class="card shadow text-center">
                 <div class="card-body">
                     <h5>My Receipts</h5>
                     <p>View and download payment receipts.</p>
+
                     <button class="btn btn-primary" disabled>
                         Coming Soon
                     </button>
@@ -81,13 +99,15 @@
 
     </div>
 
+    <!-- Logout -->
     <div class="text-center mt-4">
         @Html.ActionLink(
                  "Logout",
                  "Logout",
                  "Account",
                  null,
-                 new { @class = "btn btn-danger" })
+                 new { @class = "btn btn-danger" }
+             )
     </div>
 
 </div>

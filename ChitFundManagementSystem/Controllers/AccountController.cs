@@ -21,14 +21,13 @@ namespace ChitFundManagementSystem.Controllers
             return View();
         }
 
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
-            }
 
             string email = model.Email.Trim().ToLower();
 
@@ -37,13 +36,33 @@ namespace ChitFundManagementSystem.Controllers
 
             if (emailExists)
             {
-                ModelState.AddModelError(
-                    "Email",
+                ModelState.AddModelError("Email",
                     "This email address is already registered.");
 
                 return View(model);
             }
 
+            // Create customer member record
+            var member = new Member
+            {
+                MemberCode = "MEM" +
+                    Guid.NewGuid().ToString("N").Substring(0, 12).ToUpper(),
+
+                FullName = model.FullName.Trim(),
+                PhoneNumber = model.PhoneNumber.Trim(),
+                Email = email,
+
+                Address = model.Address.Trim(),
+                Village = model.Village.Trim(),
+                District = model.District.Trim(),
+                State = model.State.Trim(),
+                Pincode = model.Pincode?.Trim(),
+
+                DateJoined = DateTime.Now,
+                IsActive = true
+            };
+
+            // Create login account and connect it to the member
             var user = new ApplicationUser
             {
                 FullName = model.FullName.Trim(),
@@ -55,11 +74,15 @@ namespace ChitFundManagementSystem.Controllers
 
                 Role = "Customer",
                 IsActive = true,
-                CreatedDate = DateTime.Now
+                CreatedDate = DateTime.Now,
+
+                Member = member
             };
 
+            db.Members.Add(member);
             db.ApplicationUsers.Add(user);
 
+            // Save both records together
             await db.SaveChangesAsync();
 
             TempData["SuccessMessage"] =
@@ -67,78 +90,71 @@ namespace ChitFundManagementSystem.Controllers
 
             return RedirectToAction("Login");
         }
-
         // GET: Account/Login
         public ActionResult Login()
         {
             return View();
         }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Login(LoginViewModel model)
         {
             if (!ModelState.IsValid)
-            {
                 return View(model);
-            }
 
             string email = model.Email.Trim().ToLower();
 
             var user = await db.ApplicationUsers
                 .FirstOrDefaultAsync(u => u.Email.ToLower() == email);
 
-            if (user == null ||
-                !user.IsActive ||
+            if (user == null || !user.IsActive ||
                 !PasswordHelper.VerifyPassword(
                     model.Password, user.PasswordHash))
             {
-                ModelState.AddModelError(
-                    "",
-                    "Invalid email or password.");
-
+                ModelState.AddModelError("", "Invalid email or password.");
                 return View(model);
             }
 
             FormsAuthentication.SetAuthCookie(
-                user.Email,
-                model.RememberMe);
+                user.Email, model.RememberMe);
 
             Session["UserId"] = user.ApplicationUserId;
             Session["FullName"] = user.FullName;
             Session["UserRole"] = user.Role;
 
             if (user.Role == "Admin")
-            {
                 return RedirectToAction("Index", "Admin");
-            }
 
             if (user.Role == "GroupLeader")
-            {
                 return RedirectToAction("Index", "GroupLeader");
-            }
 
-            return RedirectToAction("Index", "Customer");
-        }
+            if (user.Role == "Customer")
+                return RedirectToAction("Index", "Customer");
 
-
-        // GET: Account/Logout
-        public ActionResult Logout()
-        {
             FormsAuthentication.SignOut();
             Session.Clear();
 
-            return RedirectToAction("Login");
+            ModelState.AddModelError("", "Invalid account role.");
+            return View(model);
+        }
+        public ActionResult Logout()
+        {
+            FormsAuthentication.SignOut();
+
+            Session.Clear();
+            Session.Abandon();
+
+            return RedirectToAction("Login", "Account");
         }
 
         protected override void Dispose(bool disposing)
         {
             if (disposing)
-            {
                 db.Dispose();
-            }
 
             base.Dispose(disposing);
         }
     }
-}
+  }
+
+

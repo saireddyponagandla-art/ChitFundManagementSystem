@@ -26,6 +26,9 @@ namespace ChitFundManagementSystem.Data
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
+
+
+           
             // Member -> GroupMember
             modelBuilder.Entity<GroupMember>()
                 .HasRequired(g => g.Member)
@@ -88,6 +91,12 @@ namespace ChitFundManagementSystem.Data
                 .WithMany()
                 .HasForeignKey(r => r.PaymentId)
                 .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<ApplicationUser>()
+   .HasOptional(u => u.Member)
+   .WithMany()
+   .HasForeignKey(u => u.MemberId)
+   .WillCascadeOnDelete(false);
 
             base.OnModelCreating(modelBuilder);
         }

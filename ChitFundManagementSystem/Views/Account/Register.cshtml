@@ -1,88 +1,249 @@
-﻿
-@model ChitFundManagementSystem.Models.RegisterViewModel
+﻿@model ChitFundManagementSystem.Models.RegisterViewModel
 
 @{
     ViewBag.Title = "Customer Registration";
+    Layout = null;
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white text-center">
-                    <h3>Schitpay</h3>
-                    <h5>Customer Registration</h5>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Schitpay - Customer Registration</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .register-page {
+            min-height: 100vh;
+            background-image: url('/Content/Images/schitpay-login.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+
+        .register-title {
+            text-align: center;
+            color: #123c69;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .register-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-control {
+            border-radius: 7px;
+            min-height: 42px;
+        }
+
+        .register-btn {
+            width: 100%;
+            background: #123c69;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+            .register-btn:hover {
+                background: #0b2948;
+                color: white;
+            }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .text-danger {
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-page">
+
+        <div class="register-card">
+
+            <h2 class="register-title">SCHITPAY</h2>
+
+            <p class="register-subtitle">
+                Create Your Customer Account
+            </p>
+
+            @using (Html.BeginForm("Register", "Account",
+                FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(false, "",
+                         new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.FullName)
+                    @Html.TextBoxFor(m => m.FullName,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter full name"
+                             })
+                    @Html.ValidationMessageFor(m => m.FullName,
+                             "", new { @class = "text-danger" })
                 </div>
 
-                <div class="card-body">
-
-                    @using (Html.BeginForm("Register", "Account",
-                        FormMethod.Post))
-                    {
-                        @Html.AntiForgeryToken()
-
-                        @Html.ValidationSummary(
-                                 false, "", new { @class = "text-danger" })
-
-                        <div class="form-group mb-3">
-                            @Html.LabelFor(m => m.FullName)
-                            @Html.TextBoxFor(m => m.FullName,
-                                     new { @class = "form-control", placeholder = "Enter full name" })
-                            @Html.ValidationMessageFor(m => m.FullName,
-                                     "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="form-group mb-3">
-                            @Html.LabelFor(m => m.Email)
-                            @Html.TextBoxFor(m => m.Email,
-                                     new { @class = "form-control", placeholder = "Enter email address" })
-                            @Html.ValidationMessageFor(m => m.Email,
-                                     "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="form-group mb-3">
-                            @Html.LabelFor(m => m.PhoneNumber)
-                            @Html.TextBoxFor(m => m.PhoneNumber,
-                                     new { @class = "form-control", placeholder = "Enter phone number" })
-                            @Html.ValidationMessageFor(m => m.PhoneNumber,
-                                     "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="form-group mb-3">
-                            @Html.LabelFor(m => m.Password)
-                            @Html.PasswordFor(m => m.Password,
-                                     new { @class = "form-control", placeholder = "Create password" })
-                            @Html.ValidationMessageFor(m => m.Password,
-                                     "", new { @class = "text-danger" })
-                        </div>
-
-                        <div class="form-group mb-3">
-                            @Html.LabelFor(m => m.ConfirmPassword)
-                            @Html.PasswordFor(m => m.ConfirmPassword,
-                                     new { @class = "form-control", placeholder = "Confirm password" })
-                            @Html.ValidationMessageFor(m => m.ConfirmPassword,
-                                     "", new { @class = "text-danger" })
-                        </div>
-
-                        <button type="submit"
-                                class="btn btn-primary w-100">
-                            Register
-                        </button>
-                    }
-
-                    <hr />
-
-                    <p class="text-center">
-                        Already have an account?
-                        @Html.ActionLink("Login Here", "Login", "Account")
-                    </p>
-
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Email)
+                    @Html.TextBoxFor(m => m.Email,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter email address"
+                             })
+                    @Html.ValidationMessageFor(m => m.Email,
+                             "", new { @class = "text-danger" })
                 </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.PhoneNumber)
+                    @Html.TextBoxFor(m => m.PhoneNumber,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter phone number"
+                             })
+                    @Html.ValidationMessageFor(m => m.PhoneNumber,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Address)
+                    @Html.TextAreaFor(m => m.Address,
+                             new
+                             {
+                                 @class = "form-control",
+                                 rows = "2",
+                                 placeholder = "Enter address"
+                             })
+                    @Html.ValidationMessageFor(m => m.Address,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Village)
+                    @Html.TextBoxFor(m => m.Village,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter village"
+                             })
+                    @Html.ValidationMessageFor(m => m.Village,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.District)
+                    @Html.TextBoxFor(m => m.District,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter district"
+                             })
+                    @Html.ValidationMessageFor(m => m.District,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.State)
+                    @Html.TextBoxFor(m => m.State,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter state"
+                             })
+                    @Html.ValidationMessageFor(m => m.State,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Pincode)
+                    @Html.TextBoxFor(m => m.Pincode,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Enter pincode"
+                             })
+                    @Html.ValidationMessageFor(m => m.Pincode,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Password)
+                    @Html.PasswordFor(m => m.Password,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Create password"
+                             })
+                    @Html.ValidationMessageFor(m => m.Password,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ConfirmPassword)
+                    @Html.PasswordFor(m => m.ConfirmPassword,
+                             new
+                             {
+                                 @class = "form-control",
+                                 placeholder = "Confirm password"
+                             })
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+            }
+
+            <div class="login-link">
+                Already have an account?
+                @Html.ActionLink("Login Here", "Login", "Account")
             </div>
-        </div>
-    </div>
-</div>
 
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}
+        </div>
+
+    </div>
+
+</body>
+</html>

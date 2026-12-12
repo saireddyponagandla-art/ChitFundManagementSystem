@@ -39,6 +39,9 @@ namespace ChitFundManagementSystem.Models
         [StringLength(20)]
         public string Status { get; set; }
 
+        [StringLength(30)]
+        public string GroupJoinKey { get; set; }
+
         public virtual ICollection<GroupMember> GroupMembers
         {
             get;

@@ -1,0 +1,76 @@
+﻿
+@model ChitFundManagementSystem.Models.Member
+
+@{
+    ViewBag.Title = "My Profile";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary mb-4">My Customer Profile</h2>
+
+    @if (Model != null)
+    {
+        <div class="card shadow p-4">
+
+            <h4 class="mb-3">@Model.FullName</h4>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Member Code</th>
+                    <td>@Model.MemberCode</td>
+                </tr>
+                <tr>
+                    <th>Full Name</th>
+                    <td>@Model.FullName</td>
+                </tr>
+                <tr>
+                    <th>Phone Number</th>
+                    <td>@Model.PhoneNumber</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>@Model.Email</td>
+                </tr>
+                <tr>
+                    <th>Address</th>
+                    <td>@Model.Address</td>
+                </tr>
+                <tr>
+                    <th>Village</th>
+                    <td>@Model.Village</td>
+                </tr>
+                <tr>
+                    <th>District</th>
+                    <td>@Model.District</td>
+                </tr>
+                <tr>
+                    <th>State</th>
+                    <td>@Model.State</td>
+                </tr>
+                <tr>
+                    <th>Pincode</th>
+                    <td>@Model.Pincode</td>
+                </tr>
+                <tr>
+                    <th>Date Joined</th>
+                    <td>@Model.DateJoined.ToString("dd-MM-yyyy")</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>@(Model.IsActive ? "Active" : "Inactive")</td>
+                </tr>
+            </table>
+
+            @Html.ActionLink(
+                     "Back to Dashboard",
+                     "Index",
+                     "Customer",
+                     null,
+                     new { @class = "btn btn-primary" }
+                 )
+
+        </div>
+    }
+
+</div>
