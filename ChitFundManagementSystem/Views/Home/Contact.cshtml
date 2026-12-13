@@ -1,19 +1,24 @@
-﻿@{
-    ViewBag.Title = "Contact";
+﻿
+@{
+    ViewBag.Title = "Contact Us - Schitpay";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <address>
-        One Microsoft Way<br />
-        Redmond, WA 98052-6399<br />
-        <abbr title="Phone">P:</abbr>
-        425.555.0100
-    </address>
+<div class="container" style="padding:40px 15px;">
+    <h2 style="color:#073B78;">Contact Schitpay</h2>
+    <p>We are here to help you with your chit fund management needs.</p>
 
-    <address>
-        <strong>Support:</strong>   <a href="mailto:Support@example.com">Support@example.com</a><br />
-        <strong>Marketing:</strong> <a href="mailto:Marketing@example.com">Marketing@example.com</a>
-    </address>
-</main>
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Contact Information</h3>
+        </div>
+        <div class="panel-body">
+            <p><strong>Company:</strong> Schitpay Chit Fund Management</p>
+            <p><strong>Email:</strong> Schitpay@gmail.com </p>
+            <p><strong>Phone:</strong> 18000000080</p>
+            <p><strong>Address:</strong> Hyderbad,Telangana,India</p>
+        </div>
+    </div>
+
+    @Html.ActionLink("Back to Home", "Index", "Home",
+            null, new { @class = "btn btn-primary" })
+</div>

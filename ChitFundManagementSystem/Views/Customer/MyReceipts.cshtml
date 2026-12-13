@@ -1,0 +1,81 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.ReceiptViewModel>
+
+@{
+    ViewBag.Title = "My Receipts";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>My Payment Receipts</h2>
+        <p class="text-muted">
+            View your payment receipt details.
+        </p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Receipt Number</th>
+                        <th>Generated Date</th>
+                        <th>Group Name</th>
+                        <th>Amount Paid</th>
+                        <th>Payment Date</th>
+                        <th>Payment Mode</th>
+                        <th>Transaction Reference</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ReceiptNumber</td>
+                            <td>@item.GeneratedDate.ToString("dd-MM-yyyy")</td>
+                            <td>@item.GroupName</td>
+                            <td>₹@item.AmountPaid.ToString("N2")</td>
+                            <td>@item.PaymentDate.ToString("dd-MM-yyyy")</td>
+                            <td>@item.PaymentMode</td>
+                            <td>@item.TransactionReference</td>
+                            <td>
+                                @if (item.Status == "Generated")
+                                {
+                                    <span class="badge bg-success">Generated</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @item.Status
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No payment receipts are available yet.
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Back to Dashboard",
+                 "Index",
+                 "Customer",
+                 null,
+                 new { @class = "btn btn-primary" })
+    </div>
+
+</div>

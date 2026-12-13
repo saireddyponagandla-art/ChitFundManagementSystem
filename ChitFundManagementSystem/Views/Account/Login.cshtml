@@ -2,187 +2,319 @@
 @model ChitFundManagementSystem.Models.LoginViewModel
 
 @{
-    ViewBag.Title = "Login";
+    ViewBag.Title = "Schitpay | Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <style>
     body {
         margin: 0;
-        padding: 0;
+        background: #f3f6fb;
+        font-family: 'Segoe UI', Arial, sans-serif;
     }
 
-    .login-page {
-        min-height: 100vh;
-        background-image: url('/Content/Images/Schitpays.png');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
+    .login-wrapper {
+        min-height: calc(100vh - 50px);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 30px 15px;
+        padding: 45px 20px;
+        background: radial-gradient(circle at 10% 20%, #dceeff 0, transparent 35%), linear-gradient(135deg, #f7faff, #eaf2fc);
     }
 
-    .login-card {
+    .login-container {
         width: 100%;
-        max-width: 420px;
-        background: rgba(255, 255, 255, 0.96);
-        border-radius: 15px;
+        max-width: 1100px;
+        min-height: 590px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        background: white;
+        border-radius: 22px;
         overflow: hidden;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 20px 60px rgba(17, 55, 100, 0.13);
     }
 
-    .login-header {
-        background: linear-gradient(135deg, #064b8e, #0879c9);
+    .login-brand {
+        padding: 65px 55px;
         color: white;
-        text-align: center;
-        padding: 25px 15px;
+        background: linear-gradient(145deg, #063b78, #0876c9);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
     }
 
-        .login-header h2 {
-            font-weight: bold;
-            margin-bottom: 8px;
+        .login-brand:after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 55px solid rgba(255,255,255,.07);
+            border-radius: 50%;
+            right: -180px;
+            bottom: -160px;
         }
 
-    .login-body {
-        padding: 30px;
+    .brand-logo {
+        font-size: 43px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
     }
 
-        .login-body label {
-            font-weight: 600;
-            margin-bottom: 7px;
+        .brand-logo span {
+            color: #ffae24;
         }
 
-        .login-body .form-control {
-            height: 45px;
-            border-radius: 7px;
+    .brand-subtitle {
+        font-size: 18px;
+        color: #dcecff;
+        margin-bottom: 35px;
+    }
+
+    .brand-heading {
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1.35;
+        margin-bottom: 18px;
+    }
+
+    .brand-description {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #e0edff;
+        max-width: 420px;
+    }
+
+    .brand-features {
+        margin-top: 35px;
+    }
+
+    .brand-feature {
+        display: flex;
+        align-items: center;
+        margin: 18px 0;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .feature-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #ffad25;
+        color: #073b77;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 15px;
+        font-weight: bold;
+    }
+
+    .login-form-section {
+        padding: 55px 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .form-heading {
+        font-size: 30px;
+        color: #123e70;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .form-subheading {
+        color: #77869a;
+        margin-bottom: 32px;
+    }
+
+    .login-label {
+        font-weight: 600;
+        color: #263b54;
+        margin-bottom: 8px;
+    }
+
+    .login-input {
+        width: 100%;
+        height: 49px;
+        border: 1px solid #d9e2ed;
+        border-radius: 9px;
+        padding: 0 15px;
+        margin-bottom: 21px;
+        outline: none;
+        transition: .2s;
+        box-sizing: border-box;
+    }
+
+        .login-input:focus {
+            border-color: #0876c9;
+            box-shadow: 0 0 0 3px rgba(8,118,201,.12);
+        }
+
+    .remember-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 24px;
+        color: #65758a;
+    }
+
+        .remember-row input {
+            margin-right: 9px;
         }
 
     .login-button {
         width: 100%;
-        height: 45px;
-        background: #075ca8;
-        color: white;
+        height: 51px;
         border: none;
-        border-radius: 7px;
-        font-weight: bold;
+        border-radius: 9px;
+        color: white;
+        font-size: 17px;
+        font-weight: 700;
+        background: linear-gradient(90deg, #07539c, #087dcc);
+        transition: .25s;
     }
 
         .login-button:hover {
-            background: #043f76;
-            color: white;
+            background: linear-gradient(90deg, #063c76, #0564a9);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(8, 89, 158, .2);
         }
 
     .register-link {
         text-align: center;
-        margin-top: 20px;
-        margin-bottom: 0;
+        margin-top: 25px;
+        color: #718096;
     }
 
         .register-link a {
-            color: #075ca8;
-            font-weight: bold;
+            color: #0876c9;
+            font-weight: 700;
             text-decoration: none;
         }
 
-            .register-link a:hover {
-                text-decoration: underline;
-            }
+    .validation-message {
+        color: #d93025;
+        margin-bottom: 15px;
+    }
+
+    @@media (max-width: 800px) {
+        .login-container {
+            grid-template-columns: 1fr;
+        }
+
+        .login-brand {
+            padding: 40px 30px;
+        }
+
+        .login-form-section {
+            padding: 40px 30px;
+        }
+
+        .brand-heading {
+            font-size: 27px;
+        }
+    }
 </style>
 
-<div class="login-page">
+<div class="login-wrapper">
+    <div class="login-container">
 
-    <div class="login-card">
+        <div class="login-brand">
+            <div class="brand-logo">
+                SCHIT<span>PAY</span>
+            </div>
 
-        <div class="login-header">
-            <h2>Schitpay</h2>
-            <h5>Login to Your Account</h5>
+            <div class="brand-subtitle">
+                Chit Fund Management System
+            </div>
+
+            <div class="brand-heading">
+                Save Together.<br />
+                Grow Together.
+            </div>
+
+            <p class="brand-description">
+                Manage your chit groups, monthly installments
+                and payments through one secure and transparent
+                platform.
+            </p>
+
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <div class="feature-icon">✓</div>
+                    Secure &amp; Reliable
+                </div>
+
+                <div class="brand-feature">
+                    <div class="feature-icon">₹</div>
+                    Transparent Payments
+                </div>
+
+                <div class="brand-feature">
+                    <div class="feature-icon">↗</div>
+                    Easy Account Management
+                </div>
+            </div>
         </div>
 
-        <div class="login-body">
+        <div class="login-form-section">
 
-            @if (TempData["SuccessMessage"] != null)
-            {
-                <div class="alert alert-success">
-                    @TempData["SuccessMessage"]
-                </div>
-            }
+            <div class="form-heading">Welcome Back!</div>
+
+            <p class="form-subheading">
+                Sign in to access your Schitpay account.
+            </p>
 
             @using (Html.BeginForm("Login", "Account", FormMethod.Post))
             {
                 @Html.AntiForgeryToken()
 
                 @Html.ValidationSummary(
-                         false, "",
-                         new { @class = "text-danger" })
+                         true, "", new { @class = "validation-message" })
 
-                <div class="form-group mb-3">
+                <div class="login-label">Email Address</div>
 
-                    @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new
+                {
+                    @class = "login-input",
+                    placeholder = "Enter your email address",
+                    autocomplete = "username"
+                })
 
-                    @Html.TextBoxFor(m => m.Email,
-                             new
-                             {
-                                 @class = "form-control",
-                                 placeholder = "Enter email address",
-                                 autocomplete = "username"
-                             })
+                @Html.ValidationMessageFor(m => m.Email,
+                         "", new { @class = "validation-message" })
 
-                    @Html.ValidationMessageFor(m => m.Email,
-                             "",
-                             new { @class = "text-danger" })
+                <div class="login-label">Password</div>
 
-                </div>
+                @Html.PasswordFor(m => m.Password, new
+                {
+                    @class = "login-input",
+                    placeholder = "Enter your password",
+                    autocomplete = "current-password"
+                })
 
-                <div class="form-group mb-3">
+                @Html.ValidationMessageFor(m => m.Password,
+                         "", new { @class = "validation-message" })
 
-                    @Html.LabelFor(m => m.Password)
-
-                    @Html.PasswordFor(m => m.Password,
-                             new
-                             {
-                                 @class = "form-control",
-                                 placeholder = "Enter password",
-                                 autocomplete = "current-password"
-                             })
-
-                    @Html.ValidationMessageFor(m => m.Password,
-                             "",
-                             new { @class = "text-danger" })
-
-                </div>
-
-                <div class="form-check mb-3">
-
-                    @Html.CheckBoxFor(m => m.RememberMe,
-                             new { @class = "form-check-input" })
-
-                    @Html.LabelFor(m => m.RememberMe,
-                             new { @class = "form-check-label" })
-
+                <div class="remember-row">
+                    @Html.CheckBoxFor(m => m.RememberMe)
+                    <span>Remember Me</span>
                 </div>
 
                 <button type="submit" class="login-button">
-                    Login
+                    Sign In to Schitpay
                 </button>
             }
 
-            <hr />
-
-            <p class="register-link">
+            <div class="register-link">
                 New customer?
-                @Html.ActionLink(
-                         "Create Account",
-                         "Register",
-                         "Account")
-            </p>
+                @Html.ActionLink("Create an Account",
+                         "Register", "Account")
+            </div>
 
         </div>
-
     </div>
-
 </div>
-
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}

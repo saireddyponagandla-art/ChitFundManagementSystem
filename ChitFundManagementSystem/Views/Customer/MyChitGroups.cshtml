@@ -1,0 +1,81 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.GroupMember>
+
+@{
+    ViewBag.Title = "My Chit Groups";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>My Chit Groups</h2>
+        <p class="text-muted">
+            View all chit groups you have joined.
+        </p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Group Code</th>
+                        <th>Group Name</th>
+                        <th>Total Chit Value</th>
+                        <th>Monthly Installment</th>
+                        <th>Duration</th>
+                        <th>Start Date</th>
+                        <th>Joined Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ChitGroup.GroupCode</td>
+                            <td>@item.ChitGroup.GroupName</td>
+                            <td>@item.ChitGroup.TotalChitValue.ToString("N2")</td>
+                            <td>@item.ChitGroup.MonthlyInstallment.ToString("N2")</td>
+                            <td>@item.ChitGroup.DurationMonths Months</td>
+                            <td>@item.ChitGroup.StartDate.ToString("dd-MM-yyyy")</td>
+                            <td>@item.JoinedDate.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                @if (item.Status == "Active")
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @item.Status
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            You have not joined any chit groups yet.
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Back to Dashboard",
+                 "Index",
+                 "Customer",
+                 null,
+                 new { @class = "btn btn-primary" })
+    </div>
+
+</div>

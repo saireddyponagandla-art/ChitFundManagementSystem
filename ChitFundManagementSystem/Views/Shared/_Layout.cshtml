@@ -8,27 +8,111 @@
     @Scripts.Render("~/bundles/modernizr")
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-        <div class="container">
-            @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                </ul>
+
+    <nav class="schitpay-navbar">
+        <div class="schitpay-nav-container">
+
+            <div class="schitpay-logo">
+                @Html.ActionLink("SCHITPAY", "Index", "Home")
             </div>
+
+            <ul class="schitpay-menu">
+                <li>
+                    @Html.ActionLink("Home", "Index", "Home")
+                </li>
+                <li>
+                    @Html.ActionLink("Customer Login", "Login", "Account")
+                </li>
+                <li>
+                    @Html.ActionLink("Administration Login", "Login", "Account")
+                </li>
+                <li>
+                    @Html.ActionLink("About", "About", "Home")
+                </li>
+                <li>
+                    @Html.ActionLink("Contact", "Contact", "Home")
+                </li>
+            </ul>
+
         </div>
     </nav>
+
+    <style>
+        .schitpay-navbar {
+            width: 100%;
+            min-height: 76px;
+            background: #073B78;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .schitpay-nav-container {
+            max-width: 1400px;
+            min-height: 76px;
+            margin: auto;
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .schitpay-logo a {
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .schitpay-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .schitpay-menu li a {
+                display: block;
+                padding: 13px 17px;
+                color: white;
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 600;
+                border-radius: 7px;
+                transition: .25s;
+                white-space: nowrap;
+            }
+
+                .schitpay-menu li a:hover {
+                    background: #FFAB24;
+                    color: #073B78;
+                }
+
+        @@media(max-width: 900px) {
+            .schitpay-nav-container {
+                flex-direction: column;
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .schitpay-menu {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+
+
     <div class="container body-content">
         @RenderBody()
+
         <hr />
         <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+            <p>&copy; @DateTime.Now.Year - Schitpay</p>
         </footer>
     </div>
 

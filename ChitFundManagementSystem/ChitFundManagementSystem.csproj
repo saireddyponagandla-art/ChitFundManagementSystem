@@ -162,19 +162,30 @@
     <Compile Include="Migrations\202612121846074_AddGroupJoinKey.Designer.cs">
       <DependentUpon>202612121846074_AddGroupJoinKey.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612132044100_AddGroupLeaderFields.cs" />
+    <Compile Include="Migrations\202612132044100_AddGroupLeaderFields.Designer.cs">
+      <DependentUpon>202612132044100_AddGroupLeaderFields.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\ApplicationUser.cs" />
+    <Compile Include="Models\AssignGroupLeaderViewModel.cs" />
     <Compile Include="Models\Auction.cs" />
     <Compile Include="Models\ChitGroup.cs" />
+    <Compile Include="Models\CollectPaymentViewModel.cs" />
+    <Compile Include="Models\CreateChitGroupViewModel.cs" />
+    <Compile Include="Models\GenerateInstallmentsViewModel.cs" />
     <Compile Include="Models\GroupMember.cs" />
     <Compile Include="Models\Installment.cs" />
     <Compile Include="Models\JoinChitGroupViewModel.cs" />
     <Compile Include="Models\LoginViewModel.cs" />
     <Compile Include="Models\Member.cs" />
+    <Compile Include="Models\MyInstallmentViewModel.cs" />
     <Compile Include="Models\PasswordHelper.cs" />
     <Compile Include="Models\Payment.cs" />
+    <Compile Include="Models\PaymentHistoryViewModel.cs" />
     <Compile Include="Models\Payout.cs" />
     <Compile Include="Models\Receipt.cs" />
+    <Compile Include="Models\ReceiptViewModel.cs" />
     <Compile Include="Models\RegisterViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -277,6 +288,15 @@
     <Content Include="Views\GroupLeader\Index.cshtml" />
     <Content Include="Views\Customer\MyProfile.cshtml" />
     <Content Include="Views\Customer\JoinChitGroup.cshtml" />
+    <Content Include="Views\Admin\CreateChitGroup.cshtml" />
+    <Content Include="Views\Customer\MyChitGroups.cshtml" />
+    <Content Include="Views\Customer\MyInstallments.cshtml" />
+    <Content Include="Views\Customer\PaymentHistory.cshtml" />
+    <Content Include="Views\Customer\MyReceipts.cshtml" />
+    <Content Include="Views\Admin\GenerateInstallments.cshtml" />
+    <Content Include="Views\Admin\ManageInstallments.cshtml" />
+    <Content Include="Views\Admin\AssignGroupLeader.cshtml" />
+    <Content Include="Views\GroupLeader\Members.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -321,6 +341,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202612121846074_AddGroupJoinKey.resx">
       <DependentUpon>202612121846074_AddGroupJoinKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612132044100_AddGroupLeaderFields.resx">
+      <DependentUpon>202612132044100_AddGroupLeaderFields.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

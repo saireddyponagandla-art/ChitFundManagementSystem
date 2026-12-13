@@ -1,0 +1,81 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.MyInstallmentViewModel>
+
+@{
+    ViewBag.Title = "My Installments";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>My Installments</h2>
+        <p class="text-muted">
+            View your monthly installment schedule.
+        </p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Group Code</th>
+                        <th>Group Name</th>
+                        <th>Installment No.</th>
+                        <th>Due Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.GroupCode</td>
+                            <td>@item.GroupName</td>
+                            <td>@item.InstallmentNumber</td>
+                            <td>@item.DueDate.ToString("dd-MM-yyyy")</td>
+                            <td>₹@item.InstallmentAmount.ToString("N2")</td>
+                            <td>
+                                @if (item.Status == "Paid")
+                                {
+                                    <span class="badge bg-success">Paid</span>
+                                }
+                                else if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @item.Status
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No installments are available for your joined groups yet.
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Back to Dashboard",
+                 "Index",
+                 "Customer",
+                 null,
+                 new { @class = "btn btn-primary" })
+    </div>
+
+</div>

@@ -1,0 +1,83 @@
+﻿
+@model ChitFundManagementSystem.Models.AssignGroupLeaderViewModel
+
+@{
+    ViewBag.Title = "Assign Group Leader";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Assign Group Leader</h4>
+        </div>
+
+        <div class="card-body">
+
+            <p class="text-muted">
+                Select a chit group and one of its active members
+                to assign as the Group Leader.
+            </p>
+
+            @using (Html.BeginForm(
+                "AssignGroupLeader",
+                "Admin",
+                FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(
+                         false,
+                         "",
+                         new { @class = "text-danger" })
+
+                <div class="mb-3">
+                    @Html.LabelFor(
+                             m => m.ChitGroupId,
+                             new { @class = "form-label" })
+
+                    @Html.DropDownListFor(
+                             m => m.ChitGroupId,
+                             (IEnumerable<SelectListItem>)ViewBag.ChitGroups,
+                             "-- Select Chit Group --",
+                             new { @class = "form-select" })
+
+                    @Html.ValidationMessageFor(
+                             m => m.ChitGroupId,
+                             "",
+                             new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(
+                             m => m.LeaderGroupMemberId,
+                             new { @class = "form-label" })
+
+                    @Html.DropDownListFor(
+                             m => m.LeaderGroupMemberId,
+                             (IEnumerable<SelectListItem>)ViewBag.GroupLeaders,
+                             "-- Select Group Leader --",
+                             new { @class = "form-select" })
+
+                    @Html.ValidationMessageFor(
+                             m => m.LeaderGroupMemberId,
+                             "",
+                             new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Assign Group Leader
+                </button>
+
+                @Html.ActionLink(
+                         "Back to Dashboard",
+                         "Index",
+                         "Admin",
+                         null,
+                         new { @class = "btn btn-secondary ms-2" })
+            }
+
+        </div>
+    </div>
+
+</div>

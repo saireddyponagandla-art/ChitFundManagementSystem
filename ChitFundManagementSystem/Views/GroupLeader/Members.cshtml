@@ -1,0 +1,73 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.GroupMember>
+
+@{
+    ViewBag.Title = "Group Members";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary fw-bold">Group Members</h2>
+
+    <p class="text-muted">
+        Group: @ViewBag.GroupName
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Member Code</th>
+                            <th>Member Name</th>
+                            <th>Phone Number</th>
+                            <th>Email Address</th>
+                            <th>Date Joined</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Member.MemberCode</td>
+                                    <td>@item.Member.FullName</td>
+                                    <td>@item.Member.PhoneNumber</td>
+                                    <td>@item.Member.Email</td>
+                                    <td>
+                                        @item.JoinedDate.ToString("dd-MM-yyyy")
+                                    </td>
+                                    <td>
+                                        @item.Status
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    No group members found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <a href="@Url.Action("Index", "GroupLeader")"
+               class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</div>

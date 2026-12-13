@@ -98,6 +98,15 @@ namespace ChitFundManagementSystem.Data
    .HasForeignKey(u => u.MemberId)
    .WillCascadeOnDelete(false);
 
+
+            // ChitGroup - Assigned Group Leader relationship
+            modelBuilder.Entity<ChitGroup>()
+                .HasOptional(g => g.Leader)
+                .WithMany()
+                .HasForeignKey(g => g.LeaderGroupMemberId)
+                .WillCascadeOnDelete(false);
+
+
             base.OnModelCreating(modelBuilder);
         }
     }

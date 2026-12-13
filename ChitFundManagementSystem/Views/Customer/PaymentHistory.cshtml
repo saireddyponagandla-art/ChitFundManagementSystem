@@ -1,0 +1,85 @@
+﻿
+@model IEnumerable<ChitFundManagementSystem.Models.PaymentHistoryViewModel>
+
+@{
+    ViewBag.Title = "Payment History";
+}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2>Payment History</h2>
+        <p class="text-muted">
+            View your recorded payment transactions.
+        </p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Group Code</th>
+                        <th>Group Name</th>
+                        <th>Installment No.</th>
+                        <th>Amount Paid</th>
+                        <th>Payment Date</th>
+                        <th>Payment Mode</th>
+                        <th>Transaction Reference</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.GroupCode</td>
+                            <td>@item.GroupName</td>
+                            <td>@item.InstallmentNumber</td>
+                            <td>₹@item.AmountPaid.ToString("N2")</td>
+                            <td>@item.PaymentDate.ToString("dd-MM-yyyy")</td>
+                            <td>@item.PaymentMode</td>
+                            <td>@item.TransactionReference</td>
+                            <td>
+                                @if (item.PaymentStatus == "Success")
+                                {
+                                    <span class="badge bg-success">Success</span>
+                                }
+                                else if (item.PaymentStatus == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @item.PaymentStatus
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No payment records are available yet.
+        </div>
+    }
+
+    <div class="text-center mt-4">
+        @Html.ActionLink(
+                 "Back to Dashboard",
+                 "Index",
+                 "Customer",
+                 null,
+                 new { @class = "btn btn-primary" })
+    </div>
+
+</div>

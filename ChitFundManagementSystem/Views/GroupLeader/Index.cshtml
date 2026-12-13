@@ -5,87 +5,91 @@
 
 <div class="container mt-4">
 
-    <div class="text-center mb-4">
-        <h2>Schitpay</h2>
-
-        <h4>Welcome, @ViewBag.FullName!</h4>
+    <div class="mb-4">
+        <h2 class="fw-bold text-primary">
+            Group Leader Dashboard
+        </h2>
 
         <p class="text-muted">
-            Group Leader Dashboard
+            Welcome, @ViewBag.FullName!
         </p>
     </div>
 
-    <div class="row">
+    @if (ViewBag.GroupMessage != null)
+    {
+        <div class="alert alert-warning">
+            @ViewBag.GroupMessage
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
 
-        <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h5>My Group</h5>
-                    <p>View your assigned chit group.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="text-muted">Group Name</h5>
+                        <h4 class="text-primary">
+                            @ViewBag.GroupName
+                        </h4>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h5>Group Members</h5>
-                    <p>View customers in your group.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="text-muted">Group Code</h5>
+                        <h4>@ViewBag.GroupCode</h4>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h5>Monthly Collections</h5>
-                    <p>Track monthly installment collections.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="text-muted">Monthly Installment</h5>
+                        <h4 class="text-success">
+                            ₹@ViewBag.MonthlyInstallment
+                        </h4>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h5>Payment Recording</h5>
-                    <p>Record customer installment payments.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="text-muted">Total Chit Value</h5>
+                        <h4>₹@ViewBag.TotalChitValue</h4>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
-                <div class="card-body">
-                    <h5>Collection Reports</h5>
-                    <p>View group collection reports.</p>
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="text-muted">Active Members</h5>
+                        <h4>@ViewBag.TotalMembers</h4>
+                    </div>
                 </div>
             </div>
+
         </div>
+    }
 
-    </div>
+<div class="mt-4">
 
-    <div class="text-center mt-4">
-        @Html.ActionLink(
-                 "Logout",
-                 "Logout",
-                 "Account",
-                 null,
-                 new { @class = "btn btn-danger" })
-    </div>
+    <a href="@Url.Action("Members", "GroupLeader")"
+       class="btn btn-primary me-2">
+        <i class="bi bi-people"></i>
+        View Group Members
+    </a>
+
+    <a href="@Url.Action("Logout", "Account")"
+       class="btn btn-danger">
+        Logout
+    </a>
+
+</div>
 
 </div>

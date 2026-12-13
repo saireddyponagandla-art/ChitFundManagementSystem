@@ -5,8 +5,50 @@
 
 <div class="container mt-4">
 
+    @* Success Message *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @* Generated Group Leader Collection Key *@
+    @if (TempData["GeneratedLeaderPaymentKey"] != null)
+    {
+        <div class="alert alert-warning">
+            <h5>Group Leader Collection Key</h5>
+
+            <p>
+                Copy this key and share it securely with the assigned
+                Group Leader. It will not be displayed again.
+            </p>
+
+            <div class="input-group">
+                <input type="text"
+                       id="leaderPaymentKey"
+                       class="form-control"
+                       value="@TempData["GeneratedLeaderPaymentKey"]"
+                       readonly />
+
+                <button type="button"
+                        class="btn btn-primary"
+                        onclick="copyLeaderKey()">
+                    Copy Key
+                </button>
+            </div>
+        </div>
+    }
+
+    @* Dashboard Heading *@
     <div class="text-center mb-4">
         <h2>Schitpay Administration</h2>
+
         <p class="text-muted">
             Welcome to the Administration Dashboard
         </p>
@@ -14,11 +56,13 @@
 
     <div class="row">
 
+        @* Members *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
+            <div class="card shadow h-100">
                 <div class="card-body text-center">
                     <h5>Members</h5>
-                    <p>Manage registered members</p>
+                    <p>Manage registered members.</p>
+
                     @Html.ActionLink(
                              "Manage Members",
                              "Index",
@@ -29,56 +73,80 @@
             </div>
         </div>
 
+        @* Chit Groups *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
+            <div class="card shadow h-100">
                 <div class="card-body text-center">
                     <h5>Chit Groups</h5>
-                    <p>Create and manage chit groups</p>
+                    <p>Create and manage chit groups.</p>
+
+                    @Html.ActionLink(
+                             "Create Chit Group",
+                             "CreateChitGroup",
+                             "Admin",
+                             null,
+                             new { @class = "btn btn-success mb-2" })
+
+                    <br />
+
                     @Html.ActionLink(
                              "Manage Groups",
                              "Index",
                              "ChitGroup",
                              null,
-                             new { @class = "btn btn-primary" })
+                             new { @class = "btn btn-primary mt-2" })
                 </div>
             </div>
         </div>
 
+        @* Group Members *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
-                <div class="card-body text-center">
+            <div class="card shadow h-100 text-center">
+                <div class="card-body">
                     <h5>Group Members</h5>
-                    <p>Manage group membership</p>
+                    <p>Manage group members and assign group leaders.</p>
+
                     @Html.ActionLink(
-                             "Manage Group Members",
-                             "Index",
-                             "GroupMember",
+                             "Assign Group Leader",
+                             "AssignGroupLeader",
+                             "Admin",
                              null,
-                             new { @class = "btn btn-primary" })
+                             new { @class = "btn btn-success" })
                 </div>
             </div>
         </div>
 
+        @* Installments *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
-                <div class="card-body text-center">
+            <div class="card shadow h-100 text-center">
+                <div class="card-body">
                     <h5>Installments</h5>
-                    <p>Manage monthly installments</p>
+                    <p>Generate and manage monthly installments.</p>
+
+                    @Html.ActionLink(
+                             "Generate Installments",
+                             "GenerateInstallments",
+                             "Admin",
+                             null,
+                             new { @class = "btn btn-success mb-2" })
+
                     @Html.ActionLink(
                              "Manage Installments",
-                             "Index",
-                             "Installment",
+                             "ManageInstallments",
+                             "Admin",
                              null,
                              new { @class = "btn btn-primary" })
                 </div>
             </div>
         </div>
 
+        @* Payments *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
+            <div class="card shadow h-100">
                 <div class="card-body text-center">
                     <h5>Payments</h5>
-                    <p>Manage customer payments</p>
+                    <p>Manage customer payments.</p>
+
                     @Html.ActionLink(
                              "Manage Payments",
                              "Index",
@@ -89,11 +157,13 @@
             </div>
         </div>
 
+        @* Auctions *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
+            <div class="card shadow h-100">
                 <div class="card-body text-center">
                     <h5>Auctions</h5>
-                    <p>Manage group auctions</p>
+                    <p>Manage group auctions.</p>
+
                     @Html.ActionLink(
                              "Manage Auctions",
                              "Index",
@@ -104,11 +174,13 @@
             </div>
         </div>
 
+        @* Payouts *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
+            <div class="card shadow h-100">
                 <div class="card-body text-center">
                     <h5>Payouts</h5>
-                    <p>Manage auction payouts</p>
+                    <p>Manage auction payouts.</p>
+
                     @Html.ActionLink(
                              "Manage Payouts",
                              "Index",
@@ -119,11 +191,13 @@
             </div>
         </div>
 
+        @* Receipts *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow">
+            <div class="card shadow h-100">
                 <div class="card-body text-center">
                     <h5>Receipts</h5>
-                    <p>Manage payment receipts</p>
+                    <p>Manage payment receipts.</p>
+
                     @Html.ActionLink(
                              "Manage Receipts",
                              "Index",
@@ -136,7 +210,8 @@
 
     </div>
 
-    <div class="text-center mt-4">
+    @* Logout *@
+    <div class="text-center mt-4 mb-4">
         @Html.ActionLink(
                  "Logout",
                  "Logout",
@@ -146,3 +221,39 @@
     </div>
 
 </div>
+
+@* Copy Group Leader Collection Key *@
+<script>
+    function copyLeaderKey() {
+        var key = document.getElementById("leaderPaymentKey");
+
+        if (!key) {
+            return;
+        }
+
+        key.select();
+        key.setSelectionRange(0, 99999);
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(key.value)
+                .then(function () {
+                    alert("Collection key copied successfully.");
+                })
+                .catch(function () {
+                    alert("Copy failed. Please copy the key manually.");
+                });
+        }
+        else {
+            try {
+                var copied = document.execCommand("copy");
+
+                alert(copied
+                    ? "Collection key copied successfully."
+                    : "Please copy the key manually.");
+            }
+            catch (error) {
+                alert("Please copy the key manually.");
+            }
+        }
+    }
+</script>

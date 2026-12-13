@@ -42,6 +42,16 @@ namespace ChitFundManagementSystem.Models
         [StringLength(30)]
         public string GroupJoinKey { get; set; }
 
+        // Assigned group leader
+        public int? LeaderGroupMemberId { get; set; }
+
+        // Hashed collection key for the group leader
+        [StringLength(200)]
+        public string LeaderPaymentKeyHash { get; set; }
+
+        // Navigation property
+        public virtual GroupMember Leader { get; set; }
+
         public virtual ICollection<GroupMember> GroupMembers
         {
             get;

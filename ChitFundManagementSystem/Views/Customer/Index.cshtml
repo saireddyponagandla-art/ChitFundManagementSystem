@@ -5,23 +5,33 @@
 
 <div class="container mt-4">
 
+    @* Success Message *@
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @* Dashboard Heading *@
     <div class="text-center mb-4">
         <h2>Welcome to Schitpay</h2>
 
-        <h4>
-            Hello, @ViewBag.FullName!
-        </h4>
+        <h4>Hello, @ViewBag.FullName!</h4>
 
-        <p class="text-muted">
-            Customer Dashboard
-        </p>
+        <p class="text-muted">Customer Dashboard</p>
     </div>
 
     <div class="row">
 
-        <!-- My Profile -->
+        @* My Profile *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
+            <div class="card shadow h-100 text-center">
                 <div class="card-body">
                     <h5>My Profile</h5>
                     <p>View your personal details.</p>
@@ -31,15 +41,14 @@
                              "MyProfile",
                              "Customer",
                              null,
-                             new { @class = "btn btn-primary" }
-                         )
+                             new { @class = "btn btn-primary" })
                 </div>
             </div>
         </div>
 
-        <!-- Join Chit Group -->
+        @* Join Chit Group *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
+            <div class="card shadow h-100 text-center">
                 <div class="card-body">
                     <h5>Join Chit Group</h5>
                     <p>Join a group using your joining key.</p>
@@ -49,65 +58,89 @@
                              "JoinChitGroup",
                              "Customer",
                              null,
-                             new { @class = "btn btn-primary" }
-                         )
+                             new { @class = "btn btn-primary" })
                 </div>
             </div>
         </div>
 
-        <!-- My Installments -->
+        @* My Chit Groups *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
+            <div class="card shadow h-100 text-center">
+                <div class="card-body">
+                    <h5>My Chit Groups</h5>
+                    <p>View all chit groups you have joined.</p>
+
+                    @Html.ActionLink(
+                             "View My Groups",
+                             "MyChitGroups",
+                             "Customer",
+                             null,
+                             new { @class = "btn btn-success" })
+                </div>
+            </div>
+        </div>
+
+        @* My Installments *@
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100 text-center">
                 <div class="card-body">
                     <h5>My Installments</h5>
                     <p>View monthly installment details.</p>
 
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+                    @Html.ActionLink(
+                             "View Installments",
+                             "MyInstallments",
+                             "Customer",
+                             null,
+                             new { @class = "btn btn-primary" })
                 </div>
             </div>
         </div>
 
-        <!-- Payment History -->
+        @* Payment History *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
+            <div class="card shadow h-100 text-center">
                 <div class="card-body">
                     <h5>Payment History</h5>
                     <p>View your payment transactions.</p>
 
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+                    @Html.ActionLink(
+                             "View Payment History",
+                             "PaymentHistory",
+                             "Customer",
+                             null,
+                             new { @class = "btn btn-primary" })
                 </div>
             </div>
         </div>
 
-        <!-- My Receipts -->
+        @* My Receipts *@
         <div class="col-md-4 mb-3">
-            <div class="card shadow text-center">
+            <div class="card shadow h-100 text-center">
                 <div class="card-body">
                     <h5>My Receipts</h5>
                     <p>View and download payment receipts.</p>
 
-                    <button class="btn btn-primary" disabled>
-                        Coming Soon
-                    </button>
+                    @Html.ActionLink(
+                             "My Receipts",
+                             "MyReceipts",
+                             "Customer",
+                             null,
+                             new { @class = "btn btn-primary" })
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- Logout -->
-    <div class="text-center mt-4">
+    @* Logout *@
+    <div class="text-center mt-4 mb-4">
         @Html.ActionLink(
                  "Logout",
                  "Logout",
                  "Account",
                  null,
-                 new { @class = "btn btn-danger" }
-             )
+                 new { @class = "btn btn-danger" })
     </div>
 
 </div>
